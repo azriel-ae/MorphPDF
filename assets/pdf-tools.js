@@ -122,23 +122,22 @@ function showPdfResults(html) {
 
 function pdfResultHeader(title, statsHtml) {
     return `
-        <div class="bg-white dark:bg-zinc-800 rounded-2xl p-5 border border-gray-200 dark:border-zinc-700 shadow-sm space-y-3">
-            <div class="flex items-center gap-2 text-green-600 dark:text-green-400 font-bold text-sm">
+        <div class="mp-result">
+            <div class="mp-result__head">
                 <i class="fa-solid fa-circle-check"></i>
                 <span>${title}</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">${statsHtml}</div>
+            <div class="mp-stats">${statsHtml}</div>
         </div>
     `;
 }
 
 function pdfStatItem(label, value) {
-    return `<div class="bg-gray-50 dark:bg-zinc-900 rounded-xl p-3 border border-gray-200 dark:border-zinc-700">
-        <div class="text-[10px] uppercase tracking-wide text-gray-500 font-semibold">${label}</div>
-        <div class="text-sm font-bold text-gray-800 dark:text-zinc-100 mt-0.5">${value}</div>
+    return `<div class="mp-stat">
+        <div class="mp-stat__label">${label}</div>
+        <div class="mp-stat__value">${value}</div>
     </div>`;
 }
-
 /* ---------------------------------------------------------------- */
 /* PDF -> Image (the tool explicitly reported as broken)             */
 /* ---------------------------------------------------------------- */
@@ -210,12 +209,13 @@ async function realExecutePdfToImage() {
     showToast(`Berhasil mengekstrak ${totalPages} halaman menjadi gambar.`);
 
     const thumbs = results.map(r => `
-        <div class="bg-white dark:bg-zinc-800 rounded-2xl border border-gray-200 dark:border-zinc-700 shadow-sm overflow-hidden flex flex-col">
-            <img src="${r.dataUrl}" class="w-full h-40 object-contain bg-gray-50 dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-700" alt="Halaman ${r.pageNum}">
+        <div class="mp-panel overflow-hidden">
+            <img src="${r.dataUrl}" class="w-full h-40 object-contain" style="background:var(--mp-surface-2);border-bottom:1px solid var(--mp-line)" alt="Halaman ${r.pageNum}">
             <div class="p-3 flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold text-gray-600 dark:text-zinc-300">Halaman ${r.pageNum}</span>
-                <button onclick="downloadPdfRenderedPage(${r.pageNum - 1})" class="px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-[11px] font-bold transition">
+                <span class="mp-file-row__name">Halaman ${r.pageNum}</span>
+                <button onclick="downloadPdfRenderedPage(${r.pageNum - 1})" class="mp-btn" aria-label="Unduh halaman ${r.pageNum}">
                     <i class="fa-solid fa-download"></i>
+                    <span>Unduh</span>
                 </button>
             </div>
         </div>
@@ -224,7 +224,7 @@ async function realExecutePdfToImage() {
     showPdfResults(`
         ${pdfResultHeader('Konversi Selesai', pdfStatItem('Total Halaman', totalPages) + pdfStatItem('Format', ext.toUpperCase()) + pdfStatItem('Resolusi', scale + 'x') + pdfStatItem('Output', `${outputFilename}_pageXX.${ext}`))}
         <div class="flex justify-end">
-            <button onclick="downloadAllPdfRenderedPagesZip()" class="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold shadow-md transition flex items-center gap-2">
+            <button onclick="downloadAllPdfRenderedPagesZip()" class="mp-btn mp-btn--primary">
                 <i class="fa-solid fa-file-zipper"></i>
                 <span>Download Semua (.zip)</span>
             </button>
@@ -232,7 +232,6 @@ async function realExecutePdfToImage() {
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">${thumbs}</div>
     `);
 }
-
 function downloadPdfRenderedPage(index) {
     const item = state.pdfRenderedPages[index];
     if (!item) return;
@@ -296,13 +295,13 @@ async function realExecuteMergePdf() {
     downloadBlob(blob, `${outputFilename}.pdf`);
     showToast(`${state.pdfFiles.length} PDF berhasil digabungkan!`);
 
-    const listHtml = perFileInfo.map(f => `<li class="flex justify-between"><span class="truncate pr-2">${escapeHtml(f.name)}</span><span class="text-gray-500 shrink-0">${f.pages} hal.</span></li>`).join('');
+    const listHtml = perFileInfo.map(f => `<li><span>${escapeHtml(f.name)}</span><span>${f.pages} hal.</span></li>`).join('');
 
     showPdfResults(`
         ${pdfResultHeader('Merge PDF Selesai', pdfStatItem('File Digabung', state.pdfFiles.length) + pdfStatItem('Total Halaman', totalSourcePages) + pdfStatItem('Ukuran Output', formatBytes(mergedBytes.byteLength)) + pdfStatItem('Output', `${outputFilename}.pdf`))}
-        <div class="bg-white dark:bg-zinc-800 rounded-2xl p-4 border border-gray-200 dark:border-zinc-700 shadow-sm">
-            <p class="text-xs font-bold text-gray-600 dark:text-zinc-300 mb-2">Urutan penggabungan:</p>
-            <ul class="text-xs text-gray-700 dark:text-zinc-300 space-y-1">${listHtml}</ul>
+        <div class="mp-result">
+            <div class="mp-result__head"><i class="fa-solid fa-layer-group"></i><span>Urutan penggabungan</span></div>
+            <ul class="mp-list">${listHtml}</ul>
         </div>
     `);
 }
@@ -471,18 +470,18 @@ async function realExecuteCompressPdf() {
         pdfStatItem('Pengurangan', reduction + '%') +
         pdfStatItem('Output', `${outputFilename}.pdf`);
     const header = ineffective
-        ? `<div class="bg-white dark:bg-zinc-800 rounded-2xl p-5 border border-gray-200 dark:border-zinc-700 shadow-sm space-y-3">
-            <div class="flex items-center gap-2 font-bold text-sm" style="color:#8C6A3F">
+        ? `<div class="mp-result">
+            <div class="mp-result__head mp-result__head--warn">
                 <i class="fa-solid fa-triangle-exclamation"></i>
                 <span>Kompresi Tidak Efektif \u2014 hasil lebih besar dari asli</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">${statsHtml}</div>
-            <p class="text-[11px] text-gray-500 dark:text-zinc-400">PDF ini (misalnya berbasis teks murni) tidak bisa diperkecil dengan metode render-ke-JPEG. File hasil tetap diunduh di atas, tapi sebaiknya gunakan file asli.</p>
+            <div class="mp-stats">${statsHtml}</div>
+            <p class="mp-hint mt-3">PDF ini (misalnya berbasis teks murni) tidak bisa diperkecil dengan metode render-ke-JPEG. File hasil tetap diunduh di atas, tapi sebaiknya gunakan file asli.</p>
         </div>`
         : pdfResultHeader('Kompresi Selesai', statsHtml);
     showPdfResults(`
         ${header}
-        <p class="text-[11px] text-gray-500 dark:text-zinc-400 px-1">Catatan: setiap halaman dirender ulang sebagai gambar JPEG, sehingga teks pada hasil kompresi tidak lagi bisa diseleksi/dicari. Cocok untuk PDF hasil scan atau berisi gambar besar.</p>
+        <div class="mp-note"><i class="fa-solid fa-circle-info"></i><span>Catatan: setiap halaman dirender ulang sebagai gambar JPEG, sehingga teks pada hasil kompresi tidak lagi bisa diseleksi/dicari. Cocok untuk PDF hasil scan atau berisi gambar besar.</span></div>
     `);
 }
 

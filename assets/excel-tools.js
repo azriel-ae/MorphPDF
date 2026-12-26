@@ -73,16 +73,14 @@ function renderExcelFileCard() {
     const card = document.getElementById('excel-file-card');
     const { file, ext } = excelState;
     card.innerHTML = `
-        <div class="flex items-center space-x-3 overflow-hidden">
-            <div class="p-3 bg-red-100 dark:bg-red-950/50 text-red-600 rounded-xl shrink-0 text-lg">
-                <i class="fa-solid ${EXT_ICON[ext] || 'fa-file'}"></i>
-            </div>
-            <div class="truncate">
-                <h4 class="text-sm font-bold text-gray-800 dark:text-zinc-100 truncate">${escapeHtml(file.name)}</h4>
-                <p class="text-[11px] text-gray-500">${(file.size / 1024).toFixed(1)} KB &bull; .${escapeHtml(ext.toUpperCase())}</p>
+        <div class="mp-file-row__main">
+            <div class="mp-file-row__tile"><i class="fa-solid ${EXT_ICON[ext] || 'fa-file'}"></i></div>
+            <div class="min-w-0">
+                <h4 class="mp-file-row__name">${escapeHtml(file.name)}</h4>
+                <p class="mp-file-row__meta">${(file.size / 1024).toFixed(1)} KB &bull; .${escapeHtml(ext.toUpperCase())}</p>
             </div>
         </div>
-        <button onclick="resetExcelWorkspace()" class="p-2 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 text-xs shrink-0" title="Hapus file">
+        <button onclick="resetExcelWorkspace()" class="mp-icon-btn" title="Hapus file" aria-label="Hapus file">
             <i class="fa-solid fa-trash"></i>
         </button>
     `;
@@ -95,9 +93,9 @@ function renderExcelOptionsPanel() {
     if (ext === 'csv' || ext === 'txt') {
         panel.innerHTML = `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="text-xs font-semibold text-gray-600 dark:text-zinc-300 block mb-1">Pemisah Kolom</label>
-                    <select id="excel-delimiter" class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium">
+                <div class="mp-field">
+                    <label class="mp-label" for="excel-delimiter">Pemisah Kolom</label>
+                    <select id="excel-delimiter" class="mp-select">
                         <option value="auto" selected>Deteksi Otomatis</option>
                         <option value=",">Koma (,)</option>
                         <option value=";">Titik Koma (;)</option>
@@ -105,8 +103,8 @@ function renderExcelOptionsPanel() {
                     </select>
                 </div>
                 <div class="flex items-end pb-2">
-                    <label class="flex items-center gap-2 text-xs font-semibold text-gray-600 dark:text-zinc-300">
-                        <input type="checkbox" id="excel-has-header" checked class="accent-red-600 w-4 h-4">
+                    <label class="flex items-center gap-2 text-xs font-semibold" style="color:var(--mp-text-2)">
+                        <input type="checkbox" id="excel-has-header" checked class="w-4 h-4">
                         Baris pertama adalah header
                     </label>
                 </div>
@@ -115,21 +113,21 @@ function renderExcelOptionsPanel() {
         panel.classList.remove('hidden');
     } else if (ext === 'json') {
         panel.innerHTML = `
-            <label class="flex items-center gap-2 text-xs font-semibold text-gray-600 dark:text-zinc-300">
-                <input type="checkbox" id="excel-flatten-json" checked class="accent-red-600 w-4 h-4">
-                Ratakan (flatten) objek bersarang, mis. <code class="bg-gray-100 dark:bg-zinc-900 px-1 rounded">customer.name</code>
+            <label class="flex items-center gap-2 text-xs font-semibold" style="color:var(--mp-text-2)">
+                <input type="checkbox" id="excel-flatten-json" checked class="w-4 h-4">
+                Ratakan (flatten) objek bersarang, mis. <code style="font-family:var(--mp-font-mono);background:var(--mp-surface-2);border:1px solid var(--mp-line);border-radius:4px;padding:1px 5px;">customer.name</code>
             </label>
         `;
         panel.classList.remove('hidden');
     } else if (ext === 'xls' || ext === 'xlsx') {
-        panel.innerHTML = `<p class="text-xs text-gray-500 dark:text-zinc-400"><i class="fa-solid fa-circle-info"></i> Semua sheet dalam file akan disertakan apa adanya di file .xlsx hasil normalisasi.</p>`;
+        panel.innerHTML = `<div class="mp-note"><i class="fa-solid fa-circle-info"></i><span>Semua sheet dalam file akan disertakan apa adanya di file .xlsx hasil normalisasi.</span></div>`;
         panel.classList.remove('hidden');
     } else if (ext === 'pdf') {
         panel.innerHTML = `
-            <p class="text-xs text-gray-500 dark:text-zinc-400">
-                <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
-                Ekstraksi tabel dari PDF bersifat <strong>best-effort</strong> (berdasarkan posisi teks per halaman). Untuk PDF hasil scan/gambar tanpa lapisan teks, ekstraksi tidak akan menghasilkan data &mdash; aplikasi akan melaporkan ini apa adanya (OCR belum tersedia di versi ini), bukan membuat data palsu.
-            </p>
+            <div class="mp-note mp-note--warn">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Ekstraksi tabel dari PDF bersifat <strong>best-effort</strong> (berdasarkan posisi teks per halaman). Untuk PDF hasil scan/gambar tanpa lapisan teks, ekstraksi tidak akan menghasilkan data &mdash; aplikasi akan melaporkan ini apa adanya (OCR belum tersedia di versi ini), bukan membuat data palsu.</span>
+            </div>
         `;
         panel.classList.remove('hidden');
     } else {
@@ -152,29 +150,29 @@ function showExcelSuccess({ file, rows, cols, sheets, duplicates, workbookBlob, 
     const panel = document.getElementById('excel-result-panel');
     panel.classList.remove('hidden');
     panel.innerHTML = `
-        <div class="bg-white dark:bg-zinc-800 rounded-2xl p-6 border border-gray-200 dark:border-zinc-700 shadow-sm space-y-4">
-            <div class="flex items-center gap-2 text-green-600 dark:text-green-400 font-bold text-sm">
+        <div class="mp-result">
+            <div class="mp-result__head">
                 <i class="fa-solid fa-circle-check"></i>
                 <span>Konversi Selesai</span>
             </div>
-            <div class="flex items-center justify-center gap-3 text-xs font-semibold text-gray-600 dark:text-zinc-300">
-                <span class="px-3 py-1.5 bg-gray-100 dark:bg-zinc-900 rounded-lg truncate max-w-[45%]">${escapeHtml(file.name)}</span>
-                <i class="fa-solid fa-arrow-right text-red-600"></i>
-                <span class="px-3 py-1.5 bg-red-50 dark:bg-red-950/40 text-red-600 rounded-lg truncate max-w-[45%]">${escapeHtml(outName)}</span>
+            <div class="flex items-center justify-center gap-3 text-xs font-semibold mp-hint">
+                <span class="mp-tag truncate" style="max-width:42%">${escapeHtml(file.name)}</span>
+                <i class="fa-solid fa-arrow-right" style="color:var(--mp-accent-deep)"></i>
+                <span class="mp-tag truncate" style="max-width:42%;color:var(--mp-accent-deep)">${escapeHtml(outName)}</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="mp-stats mt-4">
                 ${pdfStatItem('Baris', rows.toLocaleString('id-ID'))}
                 ${pdfStatItem('Kolom', cols)}
                 ${pdfStatItem('Sheet', sheets)}
                 ${pdfStatItem('Duplikat', duplicates)}
             </div>
-            ${note ? `<p class="text-[11px] text-gray-500 dark:text-zinc-400">${note}</p>` : ''}
-            <div class="flex flex-col sm:flex-row gap-2 pt-1">
-                <button id="excel-download-btn" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-2">
+            ${note ? `<p class="mp-hint mt-3">${note}</p>` : ''}
+            <div class="flex flex-col sm:flex-row gap-2 mt-4">
+                <button id="excel-download-btn" class="mp-btn mp-btn--primary" style="flex:1">
                     <i class="fa-solid fa-download"></i>
                     <span>Download Excel</span>
                 </button>
-                <button onclick="resetExcelWorkspace()" class="flex-1 bg-gray-100 dark:bg-zinc-700 hover:bg-gray-200 text-gray-700 dark:text-zinc-200 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                <button onclick="resetExcelWorkspace()" class="mp-btn" style="flex:1">
                     <i class="fa-solid fa-rotate-left"></i>
                     <span>Konversi File Lain</span>
                 </button>
@@ -188,12 +186,12 @@ function showExcelFailure(reason) {
     const panel = document.getElementById('excel-result-panel');
     panel.classList.remove('hidden');
     panel.innerHTML = `
-        <div class="bg-white dark:bg-zinc-800 rounded-2xl p-6 border border-red-200 dark:border-red-900 shadow-sm space-y-2">
-            <div class="flex items-center gap-2 text-red-600 dark:text-red-400 font-bold text-sm">
-                <i class="fa-solid fa-circle-xmark"></i>
+        <div class="mp-result">
+            <div class="mp-result__head" style="color:var(--mp-danger)">
+                <i class="fa-solid fa-circle-xmark" style="color:var(--mp-danger)"></i>
                 <span>Konversi Gagal</span>
             </div>
-            <p class="text-xs text-gray-600 dark:text-zinc-300">${reason}</p>
+            <p class="mp-hint">${reason}</p>
         </div>
     `;
 }
