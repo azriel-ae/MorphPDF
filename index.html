@@ -9,7 +9,7 @@
     <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#F7F4ED">
+    <meta name="theme-color" content="#F5F4F1">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -21,10 +21,10 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Google Fonts (Inter) -->
+    <!-- Google Fonts (Inter + IBM Plex Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Cropper.js CSS & JS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
@@ -85,23 +85,23 @@
                 <!-- Desktop Navigation Menu -->
                 <nav class="hidden lg:flex items-center gap-1">
                     <button id="nav-item-home" onclick="switchMainView('home')" class="mp-nav-link">
-                        <i class="fa-solid fa-table-cells-large text-[13px]"></i>
+                        <i class="fa-solid fa-table-cells-large"></i>
                         <span>Tools</span>
                     </button>
                     <button id="nav-item-photo" onclick="switchMainView('photo')" class="mp-nav-link">
-                        <i class="fa-solid fa-image text-[13px]"></i>
+                        <i class="fa-solid fa-image"></i>
                         <span>Photo Editor</span>
                     </button>
 
                     <!-- Image Tools Dropdown -->
                     <div class="relative" id="image-tools-dropdown-container">
                         <button id="image-tools-menu-button" onclick="toggleImageToolsDropdown()" aria-expanded="false" aria-haspopup="true" class="mp-nav-link">
-                            <i class="fa-solid fa-wand-magic-sparkles text-[13px]" style="color:#C98D50"></i>
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
                             <span>Image Tools</span>
                             <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200" id="image-tools-chevron"></i>
                         </button>
 
-                        <div id="image-tools-dropdown-menu" class="dropdown-menu hidden-dropdown absolute left-0 mt-2 w-72 rounded-xl p-2 z-50">
+                        <div id="image-tools-dropdown-menu" class="dropdown-menu hidden-dropdown absolute left-0 mt-2 w-72 rounded-lg p-2 z-50">
                             <a href="#" onclick="switchMainView('converter'); toggleImageToolsDropdown(); return false;" class="mp-dd-item">
                                 <span class="mp-dd-icon"><i class="fa-solid fa-file-arrow-down"></i></span>
                                 <span>
@@ -113,25 +113,23 @@
                     </div>
 
                     <!-- Document Tools (File to Excel) -->
-                    <a href="#" onclick="switchMainView('excel')" class="mp-nav-link">
-                        <i class="fa-solid fa-file-excel text-[13px]" style="color:#C98D50"></i>
+                    <a href="#" id="nav-item-excel" onclick="switchMainView('excel')" class="mp-nav-link">
+                        <i class="fa-solid fa-file-excel"></i>
                         <span>File ke Excel</span>
                     </a>
 
                     <div class="relative" id="pdf-dropdown-container">
                         <button id="pdf-menu-button" onclick="togglePdfDropdown()" aria-expanded="false" aria-haspopup="true" class="mp-nav-link">
-                            <i class="fa-solid fa-file-pdf text-[13px]" style="color:#C98D50"></i>
+                            <i class="fa-solid fa-file-pdf"></i>
                             <span>PDF Tools</span>
                             <span class="mp-nav-badge">5</span>
                             <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200" id="pdf-chevron"></i>
                         </button>
 
-                        <div id="pdf-dropdown-menu" class="dropdown-menu hidden-dropdown absolute left-0 mt-2 w-[520px] rounded-xl p-3 z-50">
-                            <div class="flex items-center justify-between pb-3 mb-2" style="border-bottom:1px solid rgba(229,222,210,.8)">
+                        <div id="pdf-dropdown-menu" class="dropdown-menu hidden-dropdown absolute left-0 mt-2 w-[520px] rounded-lg p-3 z-50">
+                            <div class="flex items-center justify-between pb-3 mb-2" style="border-bottom:1px solid var(--mp-line)">
                                 <span class="mp-dd-title">PDF Tools</span>
-                                <span class="text-[11px] font-semibold flex items-center gap-1" style="color:#777168">
-                                    <i class="fa-solid fa-shield-halved"></i> 100% Aman &amp; Lokal
-                                </span>
+                                <span class="mp-nav-badge"><i class="fa-solid fa-shield-halved"></i> 100% lokal</span>
                             </div>
 
                             <div class="grid grid-cols-2 gap-1">
@@ -189,8 +187,8 @@
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-                <button id="install-app-btn" class="hidden mp-secondary-btn" style="color:#302D28" title="Pasang MorphPDF sebagai aplikasi">
-                    <i class="fa-solid fa-download" style="color:#C98D50"></i>
+                <button id="install-app-btn" class="hidden mp-secondary-btn" title="Pasang MorphPDF sebagai aplikasi">
+                    <i class="fa-solid fa-download"></i>
                     <span class="hidden md:inline">Install App</span>
                 </button>
                 <div id="photo-header-actions" class="hidden items-center gap-1.5 sm:gap-2">
@@ -204,7 +202,7 @@
                     </button>
                 </div>
 
-                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg transition" style="color:#777168" title="Menu Navigasi" aria-label="Buka menu">
+                <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-md transition" style="color:var(--mp-text-2)" title="Menu Navigasi" aria-label="Buka menu">
                     <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
                 </button>
             </div>
@@ -212,49 +210,49 @@
 
         <div id="mobile-menu" class="hidden lg:hidden px-4 pt-2 pb-4 space-y-1">
             <button onclick="switchMainView('home'); toggleMobileMenu();" class="mp-mobile-link">
-                <span class="flex items-center gap-2.5"><i class="fa-solid fa-table-cells-large" style="color:#C98D50"></i> Tools</span>
-                <i class="fa-solid fa-chevron-right text-[10px]" style="color:#A9A196"></i>
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-table-cells-large" style="color:var(--mp-accent-deep)"></i> Tools</span>
+                <i class="fa-solid fa-chevron-right chev"></i>
             </button>
             <button onclick="switchMainView('photo'); toggleMobileMenu();" class="mp-mobile-link">
-                <span class="flex items-center gap-2.5"><i class="fa-solid fa-image" style="color:#C98D50"></i> Photo Editor</span>
-                <i class="fa-solid fa-chevron-right text-[10px]" style="color:#A9A196"></i>
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-image" style="color:var(--mp-accent-deep)"></i> Photo Editor</span>
+                <i class="fa-solid fa-chevron-right chev"></i>
             </button>
             <button onclick="switchMainView('converter'); toggleMobileMenu();" class="mp-mobile-link">
-                <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-arrow-down" style="color:#C98D50"></i> Image Converter</span>
-                <i class="fa-solid fa-chevron-right text-[10px]" style="color:#A9A196"></i>
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-arrow-down" style="color:var(--mp-accent-deep)"></i> Image Converter</span>
+                <i class="fa-solid fa-chevron-right chev"></i>
             </button>
             <button onclick="switchMainView('excel'); toggleMobileMenu();" class="mp-mobile-link">
-                <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-excel" style="color:#C98D50"></i> File ke Excel</span>
-                <i class="fa-solid fa-chevron-right text-[10px]" style="color:#A9A196"></i>
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-excel" style="color:var(--mp-accent-deep)"></i> File ke Excel</span>
+                <i class="fa-solid fa-chevron-right chev"></i>
             </button>
 
             <button id="install-app-mobile" class="hidden mp-mobile-link">
-                <span class="flex items-center gap-2.5"><i class="fa-solid fa-download" style="color:#C98D50"></i> Install App</span>
-                <i class="fa-solid fa-chevron-right text-[10px]" style="color:#A9A196"></i>
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-download" style="color:var(--mp-accent-deep)"></i> Install App</span>
+                <i class="fa-solid fa-chevron-right chev"></i>
             </button>
 
-            <div class="rounded-xl overflow-hidden mt-2" style="border:1px solid #E5DED2">
-                <button onclick="toggleMobilePdfAccordion()" class="w-full text-left p-3 font-semibold text-xs flex items-center justify-between" style="background:#F0EBE1;color:#302D28">
+            <div class="mp-accordion mt-2">
+                <button onclick="toggleMobilePdfAccordion()" class="mp-accordion__head">
                     <span class="flex items-center gap-2">
-                        <i class="fa-solid fa-file-pdf" style="color:#C98D50"></i> PDF Tools
+                        <i class="fa-solid fa-file-pdf" style="color:var(--mp-accent-deep)"></i> PDF Tools
                     </span>
                     <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" id="mobile-pdf-chevron"></i>
                 </button>
-                <div id="mobile-pdf-accordion-content" class="hidden p-2 space-y-1" style="background:#FFFFFF">
+                <div id="mobile-pdf-accordion-content" class="hidden mp-accordion__content space-y-1">
                     <button onclick="selectPdfTool('image-to-pdf'); toggleMobileMenu();" class="mp-mobile-link text-xs">
-                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-images w-4" style="color:#C98D50"></i> Image to PDF</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-images w-4" style="color:var(--mp-accent-deep)"></i> Image to PDF</span>
                     </button>
                     <button onclick="selectPdfTool('pdf-to-image'); toggleMobileMenu();" class="mp-mobile-link text-xs">
-                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-image w-4" style="color:#C98D50"></i> PDF to Image</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-image w-4" style="color:var(--mp-accent-deep)"></i> PDF to Image</span>
                     </button>
                     <button onclick="selectPdfTool('merge-pdf'); toggleMobileMenu();" class="mp-mobile-link text-xs">
-                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-object-group w-4" style="color:#C98D50"></i> Merge PDF</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-object-group w-4" style="color:var(--mp-accent-deep)"></i> Merge PDF</span>
                     </button>
                     <button onclick="selectPdfTool('split-pdf'); toggleMobileMenu();" class="mp-mobile-link text-xs">
-                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-scissors w-4" style="color:#C98D50"></i> Split PDF</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-scissors w-4" style="color:var(--mp-accent-deep)"></i> Split PDF</span>
                     </button>
                     <button onclick="selectPdfTool('compress-pdf'); toggleMobileMenu();" class="mp-mobile-link text-xs">
-                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-compress w-4" style="color:#C98D50"></i> Compress PDF</span>
+                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-compress w-4" style="color:var(--mp-accent-deep)"></i> Compress PDF</span>
                     </button>
                 </div>
             </div>
@@ -276,9 +274,9 @@
 
                     <!-- Left: copy -->
                     <div class="mp-hero__copy">
-                        <span class="mp-eyebrow">MorphPDF &middot; Local file workspace</span>
+                        <span class="mp-eyebrow">MorphPDF &middot; local file workspace</span>
                         <h1 class="mt-4">
-                            Everything you need<br class="hidden sm:block"> to work with files.
+                            Everything you need<br class="hidden sm:block"> to work <em>with files.</em>
                         </h1>
                         <p class="mp-hero-sub mt-4">
                             Edit images, convert documents, and manage PDFs in one simple workspace.
@@ -304,7 +302,7 @@
                         </div>
 
                         <p class="mp-hero-meta mt-6">
-                            <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i>&nbsp; 8 tools</span>
+                            <span>8 tools</span>
                             <span aria-hidden="true">&middot;</span>
                             <span>100% client-side</span>
                             <span aria-hidden="true">&middot;</span>
@@ -314,52 +312,45 @@
                         </p>
                     </div>
 
-                    <!-- Right: workspace visual (decorative, aria-hidden) -->
+                    <!-- Right: morph diagram (decorative, aria-hidden) -->
                     <div class="mp-hero__visual" aria-hidden="true">
                         <div class="hv-stage">
 
-                            <!-- Floating conversion chip -->
-                            <div class="hv-chip hv-chip--convert">
-                                <i class="fa-solid fa-right-left"></i>
-                                JPG <i class="fa-solid fa-arrow-right-long" style="color:#A9A196"></i> PDF
+                            <!-- Source file sheet -->
+                            <div class="hv-sheet hv-sheet--stack">
+                                <span class="hv-sheet__badge">JPG · PNG · WEBP</span>
+                                <span class="hv-line hv-line--title"></span>
+                                <span class="hv-line hv-line--w80"></span>
+                                <div class="hv-img-block"><i class="fa-regular fa-image"></i></div>
+                                <span class="hv-line hv-line--w65"></span>
+                                <span class="hv-line hv-line--short"></span>
+                                <span class="hv-sheet__foot"><span>foto-produk.jpg</span><span>1.2 MB</span></span>
                             </div>
 
-                            <!-- Document preview card -->
-                            <div class="hv-doc">
-                                <div class="hv-doc__bar">
-                                    <span class="hv-dot"></span><span class="hv-dot"></span><span class="hv-dot"></span>
-                                    <span class="hv-doc__name">laporan-q3.pdf</span>
-                                    <span class="hv-doc__tag">PDF</span>
-                                </div>
-                                <div class="hv-doc__body">
-                                    <span class="hv-line hv-line--title"></span>
-                                    <span class="hv-line hv-line--w80"></span>
-                                    <span class="hv-line hv-line--w65"></span>
-                                    <div class="hv-img-block"><i class="fa-regular fa-image"></i></div>
-                                    <span class="hv-line hv-line--w80"></span>
-                                    <span class="hv-line hv-line--short"></span>
-                                </div>
-                                <div class="hv-progress">
-                                    <span class="hv-progress__label">Mengompres&hellip;</span>
-                                    <span class="hv-progress__track"><span class="hv-progress__fill"></span></span>
-                                    <span class="hv-progress__label">68%</span>
-                                </div>
+                            <!-- Morph arrow -->
+                            <div class="hv-morph">
+                                <svg width="30" height="14" viewBox="0 0 30 14" fill="none" aria-hidden="true">
+                                    <path d="M1 7h24" stroke="currentColor" stroke-width="1.6"/>
+                                    <path d="M19 1.5L28 7l-9 5.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="hv-morph__label">morph</span>
                             </div>
 
-                            <!-- Floating image file card -->
-                            <div class="hv-thumb">
-                                <span class="hv-thumb__img"></span>
-                                <span class="hv-thumb__meta">
-                                    <b>foto-produk.png</b>
-                                    <span>1.2 MB &middot; siap dikonversi</span>
-                                </span>
+                            <!-- Output sheet -->
+                            <div class="hv-sheet hv-sheet--out">
+                                <span class="hv-sheet__badge">PDF</span>
+                                <span class="hv-line hv-line--title"></span>
+                                <span class="hv-line hv-line--w80"></span>
+                                <span class="hv-line hv-line--w65"></span>
+                                <span class="hv-line hv-line--w80"></span>
+                                <span class="hv-line hv-line--short"></span>
+                                <span class="hv-sheet__foot"><span>hasil-morph.pdf</span><span>&minus;68%</span></span>
                             </div>
+                        </div>
 
-                            <!-- Floating status chip -->
-                            <div class="hv-chip hv-chip--done">
-                                <i class="fa-solid fa-circle-check"></i>
-                                Selesai &middot; &minus;68%
-                            </div>
+                        <!-- Conversion ladder -->
+                        <div class="hv-formats">
+                            <b>JPG</b>&rarr;<b>PDF</b> &nbsp; <b>PDF</b>&rarr;<b>PNG</b> &nbsp; <b>CSV</b>&rarr;<b>XLSX</b> &nbsp; <b>PNG</b>&rarr;<b>WEBP</b>
                         </div>
                     </div>
                 </div>
@@ -385,7 +376,7 @@
                     </div>
                     <span class="mp-cat__count">2 tools</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 tool-grid--image">
+                <div class="tool-grid tool-grid--image">
                     <a href="#" onclick="switchMainView('photo'); return false;" class="tool-card" data-search="photo editor gambar edit crop filter teks resize">
                         <span class="tool-card__icon"><i class="fa-solid fa-image"></i></span>
                         <span class="min-w-0 pr-5">
@@ -413,7 +404,7 @@
                     </div>
                     <span class="mp-cat__count">5 tools</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 tool-grid--pdf">
+                <div class="tool-grid tool-grid--pdf">
                     <a href="#" onclick="selectPdfTool('image-to-pdf'); return false;" class="tool-card" data-search="image to pdf gambar jadi pdf jpg png webp buat dokumen">
                         <span class="tool-card__icon"><i class="fa-solid fa-images"></i></span>
                         <span class="min-w-0 pr-5">
@@ -465,7 +456,7 @@
                     </div>
                     <span class="mp-cat__count">1 tool</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 tool-grid--doc">
+                <div class="tool-grid tool-grid--doc">
                     <a href="#" onclick="switchMainView('excel'); return false;" class="tool-card" data-search="file to excel csv json txt xlsx spreadsheet konversi tabel">
                         <span class="tool-card__icon"><i class="fa-solid fa-file-excel"></i></span>
                         <span class="min-w-0 pr-5">
@@ -478,7 +469,7 @@
 
                 <!-- Search empty state -->
                 <div id="tool-search-empty" class="hidden mp-empty-note mt-6">
-                    <i class="fa-solid fa-magnifying-glass mr-2" style="color:#C98D50"></i>
+                    <i class="fa-solid fa-magnifying-glass mr-2" style="color:var(--mp-accent-deep)"></i>
                     Tidak ada tools yang cocok dengan pencarian Anda. Coba kata kunci lain — misalnya "merge", "compress", atau "convert".
                 </div>
             </section>
@@ -489,8 +480,8 @@
                     <h2>Mengapa MorphPDF</h2>
                     <p>Perangkat kerja yang tenang dan bisa diandalkan.</p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="mp-feature mp-feature--cream">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="mp-feature">
                         <span class="mp-feature__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
                         <h3>Privat secara default</h3>
                         <p>Semua pemrosesan berjalan sepenuhnya di browser Anda. File tidak pernah diunggah ke server mana pun.</p>
@@ -573,11 +564,11 @@
 
             <aside class="pe-side no-print" aria-label="Panel pengaturan">
                 <div class="pe-tabs" role="tablist" aria-label="Alat edit">
-                    <button type="button" role="tab" id="tab-crop" aria-controls="panel-crop" aria-selected="true" onclick="switchTab('crop')" class="tab-btn pe-tab"><i class="fa-solid fa-crop" aria-hidden="true"></i><span>Crop</span></button>
-                    <button type="button" role="tab" id="tab-adjust" aria-controls="panel-adjust" aria-selected="false" tabindex="-1" onclick="switchTab('adjust')" class="tab-btn pe-tab"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Filter</span></button>
-                    <button type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1" onclick="switchTab('text')" class="tab-btn pe-tab"><i class="fa-solid fa-font" aria-hidden="true"></i><span>Teks</span></button>
-                    <button type="button" role="tab" id="tab-download" aria-controls="panel-download" aria-selected="false" tabindex="-1" onclick="switchTab('download')" class="tab-btn pe-tab"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Ekspor</span></button>
-                    <button type="button" role="tab" id="tab-print-setup" aria-controls="panel-print-setup" aria-selected="false" tabindex="-1" onclick="switchTab('print-setup')" class="tab-btn pe-tab"><i class="fa-solid fa-print" aria-hidden="true"></i><span>Cetak</span></button>
+                    <button type="button" role="tab" id="tab-crop" aria-controls="panel-crop" aria-selected="true" onclick="switchTab('crop')" class="pe-tab"><i class="fa-solid fa-crop" aria-hidden="true"></i><span>Crop</span></button>
+                    <button type="button" role="tab" id="tab-adjust" aria-controls="panel-adjust" aria-selected="false" tabindex="-1" onclick="switchTab('adjust')" class="pe-tab"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Filter</span></button>
+                    <button type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1" onclick="switchTab('text')" class="pe-tab"><i class="fa-solid fa-font" aria-hidden="true"></i><span>Teks</span></button>
+                    <button type="button" role="tab" id="tab-download" aria-controls="panel-download" aria-selected="false" tabindex="-1" onclick="switchTab('download')" class="pe-tab"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Ekspor</span></button>
+                    <button type="button" role="tab" id="tab-print-setup" aria-controls="panel-print-setup" aria-selected="false" tabindex="-1" onclick="switchTab('print-setup')" class="pe-tab"><i class="fa-solid fa-print" aria-hidden="true"></i><span>Cetak</span></button>
                 </div>
 
                 <div class="pe-panels">
@@ -639,7 +630,7 @@
                             <button type="button" onclick="commitText()" class="pe-btn pe-btn--primary">Terapkan Teks</button>
                             <button type="button" onclick="cancelText()" class="pe-btn">Batal</button>
                         </div>
-                        <p class="pe-hint">Seret teks untuk memindahkannya, lalu tekan “Terapkan Teks”.</p>
+                        <p class="pe-hint">Seret teks untuk memindahkannya, lalu tekan "Terapkan Teks".</p>
                     </div>
 
                     <div id="panel-download" role="tabpanel" aria-labelledby="tab-download" class="tab-panel pe-panel hidden">
@@ -727,7 +718,7 @@
                             <span class="mp-crumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
                             <span>Image Tools</span>
                             <span class="mp-crumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span style="color:#302D28">Image Converter</span>
+                            <b>Image Converter</b>
                         </div>
                         <h2 class="mp-workspace-title mt-1.5">Image Converter</h2>
                         <p class="mp-workspace-desc">Ubah format &amp; kompresi gambar (PNG, JPG, WEBP, AVIF) — 100% client-side.</p>
@@ -763,8 +754,8 @@
                 <div class="mp-panel p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
                     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full md:w-auto">
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-semibold" style="color:#777168">Ubah semua ke:</span>
-                            <select id="batch-output-format" onchange="updateBatchOutputFormat(this.value)" class="mp-select">
+                            <span class="text-xs font-semibold" style="color:var(--mp-text-2)">Ubah semua ke:</span>
+                            <select id="batch-output-format" onchange="updateBatchOutputFormat(this.value)" class="mp-select w-auto">
                                 <option value="WEBP">WEBP</option>
                                 <option value="JPG">JPG</option>
                                 <option value="JPEG">JPEG</option>
@@ -774,16 +765,16 @@
                         </div>
 
                         <div class="flex items-center gap-2 w-full sm:w-auto">
-                            <span class="text-xs font-semibold shrink-0" style="color:#777168">Prefix nama file:</span>
+                            <span class="text-xs font-semibold shrink-0" style="color:var(--mp-text-2)">Prefix nama file:</span>
                             <input type="text" id="batch-filename-prefix" placeholder="Misal: Hasil_Foto" oninput="applyBatchFilenamePrefix(this.value)" class="mp-input-line w-40">
                         </div>
                     </div>
 
                     <div class="flex items-center gap-2 w-full md:w-auto justify-end">
                         <button onclick="triggerConverterFileInput()" class="mp-secondary-btn">
-                            <i class="fa-solid fa-plus" style="color:#C98D50"></i> Tambah File
+                            <i class="fa-solid fa-plus"></i> Tambah File
                         </button>
-                        <button onclick="convertAllImages()" id="btn-convert-all" class="inline-flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold transition">
+                        <button onclick="convertAllImages()" id="btn-convert-all" class="mp-btn mp-btn--primary">
                             <i class="fa-solid fa-arrow-right-arrow-left"></i>
                             <span id="btn-convert-all-text">Convert All Images</span>
                         </button>
@@ -793,15 +784,15 @@
                 <!-- Global Settings & Quality Slider -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="mp-panel p-4">
-                        <div class="flex justify-between text-xs font-semibold mb-2" style="color:#777168">
+                        <div class="flex justify-between text-xs font-semibold mb-2" style="color:var(--mp-text-2)">
                             <span>KUALITAS OUTPUT</span>
-                            <span id="converter-quality-val" class="font-bold" style="color:#302D28">90%</span>
+                            <span id="converter-quality-val" style="color:var(--mp-ink)">90%</span>
                         </div>
-                        <input type="range" id="converter-quality-slider" min="10" max="100" value="90" oninput="updateConverterQuality(this.value)" class="w-full mp-range h-1.5 bg-gray-200 rounded-lg">
+                        <input type="range" id="converter-quality-slider" min="10" max="100" value="90" oninput="updateConverterQuality(this.value)" class="w-full mp-range">
                     </div>
 
                     <div class="mp-panel p-4">
-                        <label class="text-xs font-semibold block mb-2" style="color:#777168">LATAR TRANSPARANSI (UNTUK JPG)</label>
+                        <label class="text-xs font-semibold block mb-2" style="color:var(--mp-text-2)">LATAR TRANSPARANSI (UNTUK JPG)</label>
                         <select id="converter-bg-color" class="mp-select w-full">
                             <option value="white">Putih (Default)</option>
                             <option value="black">Hitam</option>
@@ -809,7 +800,7 @@
                     </div>
                 </div>
 
-                <!-- File List Grid -->
+                <!-- File List -->
                 <div id="converter-file-list" class="space-y-3"></div>
             </div>
         </div>
@@ -826,7 +817,7 @@
                             <span class="mp-crumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
                             <span>PDF Tools</span>
                             <span class="mp-crumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span id="pdf-crumb-tool" style="color:#302D28">Image to PDF</span>
+                            <b id="pdf-crumb-tool">Image to PDF</b>
                         </div>
                         <h2 id="pdf-tool-title" class="mp-workspace-title mt-1.5">Image to PDF</h2>
                         <p id="pdf-tool-description" class="mp-workspace-desc">Konversi gambar menjadi satu file PDF.</p>
@@ -855,10 +846,10 @@
 
                 <!-- Preview Grid / File List -->
                 <div class="flex items-center justify-between">
-                    <p id="pdf-files-count-label" class="text-xs font-semibold" style="color:#777168"></p>
+                    <p id="pdf-files-count-label" class="text-xs font-semibold" style="color:var(--mp-text-2)"></p>
                     <div class="flex items-center gap-2">
                         <button onclick="triggerPdfFileInput()" class="mp-secondary-btn">
-                            <i class="fa-solid fa-plus" style="color:#C98D50"></i> Tambah File
+                            <i class="fa-solid fa-plus"></i> Tambah File
                         </button>
                         <button onclick="clearAllPdfFiles()" class="mp-secondary-btn">
                             <i class="fa-solid fa-trash"></i> Hapus Semua
@@ -868,17 +859,15 @@
                 <div id="pdf-files-preview-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
                 <!-- Process Action Button -->
-                <button id="btn-execute-pdf" onclick="executePdfTool()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-lg text-sm transition flex items-center justify-center gap-2">
+                <button id="btn-execute-pdf" onclick="executePdfTool()" class="mp-btn mp-btn--primary mp-btn--block" style="min-height:46px">
                     <i class="fa-solid fa-gear"></i>
                     <span id="btn-execute-pdf-text">Proses File Sekarang</span>
                 </button>
 
                 <!-- Real-time processing status (no fake progress %) -->
-                <div id="pdf-processing-status" class="hidden mp-panel p-4">
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-circle-notch fa-spin" style="color:#C98D50"></i>
-                        <span id="pdf-processing-status-text" class="text-xs font-semibold" style="color:#3E3A34">Memproses...</span>
-                    </div>
+                <div id="pdf-processing-status" class="hidden mp-status">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    <span id="pdf-processing-status-text">Memproses...</span>
                 </div>
 
                 <!-- Result panel: real output, real stats, real download links -->
@@ -898,7 +887,7 @@
                             <span class="mp-crumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
                             <span>Document Tools</span>
                             <span class="mp-crumb-sep"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span style="color:#302D28">File to Excel</span>
+                            <b>File to Excel</b>
                         </div>
                         <h2 class="mp-workspace-title mt-1.5">File ke Excel</h2>
                         <p class="mp-workspace-desc">Konversi CSV, JSON, XLS/XLSX, TXT, atau PDF menjadi file .xlsx yang sah — 100% client-side.</p>
@@ -937,16 +926,14 @@
 
                 <div id="excel-options-panel" class="mp-panel p-4 sm:p-5 space-y-3 hidden"></div>
 
-                <button id="btn-execute-excel" onclick="executeFileToExcel()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-lg text-sm transition flex items-center justify-center gap-2">
+                <button id="btn-execute-excel" onclick="executeFileToExcel()" class="mp-btn mp-btn--primary mp-btn--block" style="min-height:46px">
                     <i class="fa-solid fa-file-export"></i>
                     <span>Konversi ke Excel</span>
                 </button>
 
-                <div id="excel-processing-status" class="hidden mp-panel p-4">
-                    <div class="flex items-center gap-3">
-                        <i class="fa-solid fa-circle-notch fa-spin" style="color:#C98D50"></i>
-                        <span id="excel-processing-status-text" class="text-xs font-semibold" style="color:#3E3A34">Memproses...</span>
-                    </div>
+                <div id="excel-processing-status" class="hidden mp-status">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    <span id="excel-processing-status-text">Memproses...</span>
                 </div>
 
                 <div id="excel-result-panel" class="hidden"></div>
@@ -974,19 +961,39 @@
                     </svg>
                 </span>
                 <div>
-                    <span class="mp-brand-word block text-sm">MorphPDF</span>
-                    <span class="text-[11px]" style="color:#777168">Semua proses berjalan lokal di perangkat Anda.</span>
+                    <span class="mp-brand-word block">MorphPDF</span>
+                    <span class="mp-footer-meta">Semua proses berjalan lokal di perangkat Anda.</span>
                 </div>
             </div>
-            <div class="flex items-center gap-5 text-xs">
+            <div class="flex items-center gap-5">
                 <a href="#" class="whitespace-nowrap" onclick="switchMainView('home'); return false;">Tools</a>
                 <a href="#" class="whitespace-nowrap" onclick="switchMainView('photo'); return false;">Photo Editor</a>
                 <a href="#" class="whitespace-nowrap" onclick="switchMainView('converter'); return false;">Image Converter</a>
                 <a href="#" class="whitespace-nowrap" onclick="switchMainView('excel'); return false;">File ke Excel</a>
             </div>
-            <p class="text-[11px]" style="color:#A9A196">&copy; <span id="footer-year">2025</span> MorphPDF</p>
+            <p class="mp-footer-meta">&copy; <span id="footer-year">2025</span> MorphPDF</p>
         </div>
     </footer>
+
+    <!-- Mobile bottom tab bar (designed for touch, not a shrunken desktop) -->
+    <nav class="mp-tabbar no-print lg:hidden" aria-label="Navigasi utama">
+        <button id="tabbar-home" type="button" class="mp-tabbar__btn is-active" onclick="switchMainView('home')">
+            <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+            <span>Tools</span>
+        </button>
+        <button id="tabbar-photo" type="button" class="mp-tabbar__btn" onclick="switchMainView('photo')">
+            <i class="fa-solid fa-image" aria-hidden="true"></i>
+            <span>Photo</span>
+        </button>
+        <button id="tabbar-converter" type="button" class="mp-tabbar__btn" onclick="switchMainView('converter')">
+            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+            <span>Convert</span>
+        </button>
+        <button id="tabbar-excel" type="button" class="mp-tabbar__btn" onclick="switchMainView('excel')">
+            <i class="fa-solid fa-file-excel" aria-hidden="true"></i>
+            <span>Excel</span>
+        </button>
+    </nav>
 
     <!-- Dialog orientasi cetak -->
     <div id="print-dialog" class="print-dialog no-print hidden" role="dialog" aria-modal="true" aria-labelledby="print-dialog-title" aria-describedby="print-dialog-desc">
@@ -1021,7 +1028,7 @@
     <div id="print-root" aria-hidden="true"></div>
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-20 lg:bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Main application logic -->
     <script src="assets/script.js"></script>
