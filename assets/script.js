@@ -64,18 +64,22 @@ function switchMainView(view) {
 /* Purely visual: highlights the header nav item matching the current view.
    Safe no-op if a given nav button doesn't exist (e.g. on narrow layouts). */
 function syncNavActiveState(view) {
-    const navIds = { home: 'nav-item-home', photo: 'nav-item-photo' };
+    const navIds = { home: 'nav-item-home', photo: 'nav-item-photo', excel: 'nav-item-excel' };
+    const tabIds = { home: 'tabbar-home', photo: 'tabbar-photo', converter: 'tabbar-converter', excel: 'tabbar-excel' };
+
     Object.values(navIds).forEach(id => {
         const btn = document.getElementById(id);
-        if (!btn) return;
-        btn.classList.remove('text-red-600', 'bg-red-50', 'dark:bg-red-950/40', 'dark:text-red-400');
-        btn.classList.add('text-gray-600', 'dark:text-zinc-300');
+        if (btn) btn.classList.remove('is-active');
     });
     const activeBtn = document.getElementById(navIds[view]);
-    if (activeBtn) {
-        activeBtn.classList.remove('text-gray-600', 'dark:text-zinc-300');
-        activeBtn.classList.add('text-red-600', 'bg-red-50', 'dark:bg-red-950/40', 'dark:text-red-400');
-    }
+    if (activeBtn) activeBtn.classList.add('is-active');
+
+    Object.values(tabIds).forEach(id => {
+        const tab = document.getElementById(id);
+        if (tab) tab.classList.remove('is-active');
+    });
+    const activeTab = document.getElementById(tabIds[view]);
+    if (activeTab) activeTab.classList.add('is-active');
 }
 
 function toggleImageToolsDropdown() {
@@ -961,24 +965,22 @@ function renderConverterFileList() {
 
     state.converterFiles.forEach((item, index) => {
         const card = document.createElement('div');
-        card.className = 'bg-white dark:bg-zinc-800 rounded-2xl p-4 border border-gray-200 dark:border-zinc-700 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4';
+        card.className = 'mp-panel mp-file-row';
 
         const nameWithoutExt = item.originalName.substring(0, item.originalName.lastIndexOf('.')) || item.originalName;
         const finalName = prefix ? `${prefix}_${index + 1}` : nameWithoutExt;
 
         card.innerHTML = `
-            <div class="flex items-center space-x-3 w-full sm:w-auto">
-                <img src="${item.dataUrl}" class="w-14 h-14 object-cover rounded-xl border border-gray-200 dark:border-zinc-700" alt="">
-                <div>
-                    <h4 class="text-xs font-bold text-gray-800 dark:text-zinc-100 truncate max-w-[180px]">${escapeHtml(finalName)}.${escapeHtml(item.targetFormat.toLowerCase())}</h4>
-                    <p class="text-[10px] text-gray-500">${(item.originalSize / 1024).toFixed(1)} KB</p>
+            <div class="mp-file-row__main">
+                <img src="${item.dataUrl}" class="mp-file-row__thumb" alt="">
+                <div class="min-w-0">
+                    <h4 class="mp-file-row__name">${escapeHtml(finalName)}.${escapeHtml(item.targetFormat.toLowerCase())}</h4>
+                    <p class="mp-file-row__meta">${(item.originalSize / 1024).toFixed(1)} KB</p>
                 </div>
             </div>
-            <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
-                <button onclick="removeConverterFile('${item.id}')" class="p-2 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50 text-xs" aria-label="Hapus file">
-                    <i class="fa-solid fa-trash"></i>
-                </button>
-            </div>
+            <button onclick="removeConverterFile('${item.id}')" class="mp-icon-btn" aria-label="Hapus file">
+                <i class="fa-solid fa-trash"></i>
+            </button>
         `;
         container.appendChild(card);
     });
@@ -1100,9 +1102,9 @@ async function convertAllImages() {
    input via getPdfOutputFilename()). */
 function pdfFilenameFieldHTML(defaultValue) {
     return `
-        <div>
-            <label class="text-xs font-semibold text-gray-600 dark:text-zinc-300 block mb-1">Nama File Output</label>
-            <input type="text" id="pdf-output-filename" value="${defaultValue}" placeholder="Isi nama file..." class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-semibold focus:outline-none focus:border-red-600">
+        <div class="mp-field">
+            <label class="mp-label" for="pdf-output-filename">Nama File Output</label>
+            <input type="text" id="pdf-output-filename" value="${defaultValue}" placeholder="Isi nama file..." class="mp-input">
         </div>
     `;
 }
@@ -1255,55 +1257,55 @@ function renderPdfConfigPanel() {
         panel.innerHTML = `
             ${pdfFilenameFieldHTML('MorphPDF_Hasil')}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="text-xs font-semibold text-gray-600 dark:text-zinc-300 block mb-1">Ukuran Halaman PDF</label>
-                    <select id="pdf-page-size" class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium">
+                <div class="mp-field">
+                    <label class="mp-label" for="pdf-page-size">Ukuran Halaman PDF</label>
+                    <select id="pdf-page-size" class="mp-select">
                         <option value="A4">A4 (Standard)</option>
                         <option value="LETTER">Letter</option>
                     </select>
                 </div>
-                <div>
-                    <label class="text-xs font-semibold text-gray-600 dark:text-zinc-300 block mb-1">Orientasi</label>
-                    <select id="pdf-orientation" class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium">
+                <div class="mp-field">
+                    <label class="mp-label" for="pdf-orientation">Orientasi</label>
+                    <select id="pdf-orientation" class="mp-select">
                         <option value="portrait">Portrait (Tegak)</option>
                         <option value="landscape">Landscape (Mendatar)</option>
                     </select>
                 </div>
             </div>
-            <div>
-                <label class="text-xs font-semibold text-gray-600 dark:text-zinc-300 block mb-1">Kualitas & Ukuran Gambar</label>
-                <select id="pdf-image-quality-level" class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium">
+            <div class="mp-field">
+                <label class="mp-label" for="pdf-image-quality-level">Kualitas &amp; Ukuran Gambar</label>
+                <select id="pdf-image-quality-level" class="mp-select">
                     <option value="low">Ringan (ukuran PDF paling kecil)</option>
                     <option value="medium" selected>Sedang (seimbang) &mdash; direkomendasikan</option>
                     <option value="high">Tinggi (kualitas terbaik, ukuran lebih besar)</option>
                 </select>
-                <p class="text-[11px] text-gray-500 mt-1">Setiap gambar otomatis dipadatkan jadi JPEG dan disesuaikan resolusinya dengan ukuran halaman, supaya file PDF tidak membengkak.</p>
+                <p class="mp-hint mt-1.5">Setiap gambar otomatis dipadatkan jadi JPEG dan disesuaikan resolusinya dengan ukuran halaman, supaya file PDF tidak membengkak.</p>
             </div>
         `;
     } else if (state.activePdfTool === 'split-pdf') {
         panel.innerHTML = `
             ${pdfFilenameFieldHTML('MorphPDF_Split')}
-            <div>
-                <label class="text-xs font-semibold text-gray-600 dark:text-zinc-300 block mb-1">Rentang Halaman (Misal: 1-3, 5)</label>
-                <input type="text" id="pdf-split-range" value="1" placeholder="Contoh: 1-2, 5" class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium">
-                <p class="text-[11px] text-gray-500 mt-1">Halaman di luar jumlah halaman PDF akan ditolak dengan pesan error (tidak ada halaman kosong yang dibuat).</p>
+            <div class="mp-field">
+                <label class="mp-label" for="pdf-split-range">Rentang Halaman (Misal: 1-3, 5)</label>
+                <input type="text" id="pdf-split-range" value="1" placeholder="Contoh: 1-2, 5" class="mp-input">
+                <p class="mp-hint mt-1.5">Halaman di luar jumlah halaman PDF akan ditolak dengan pesan error (tidak ada halaman kosong yang dibuat).</p>
             </div>
         `;
     } else if (state.activePdfTool === 'pdf-to-image') {
         panel.innerHTML = `
             ${pdfFilenameFieldHTML('MorphPDF_PDF_to_Image')}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="text-xs font-semibold text-gray-600 dark:text-zinc-300 block mb-1">Format Gambar</label>
-                    <select id="pdf-to-image-format" class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium">
+                <div class="mp-field">
+                    <label class="mp-label" for="pdf-to-image-format">Format Gambar</label>
+                    <select id="pdf-to-image-format" class="mp-select">
                         <option value="image/png">PNG (Lossless)</option>
                         <option value="image/jpeg" selected>JPG / JPEG</option>
                         <option value="image/webp">WEBP</option>
                     </select>
                 </div>
-                <div>
-                    <label class="text-xs font-semibold text-gray-600 dark:text-zinc-300 block mb-1">Resolusi Render</label>
-                    <select id="pdf-to-image-scale" class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium">
+                <div class="mp-field">
+                    <label class="mp-label" for="pdf-to-image-scale">Resolusi Render</label>
+                    <select id="pdf-to-image-scale" class="mp-select">
                         <option value="1">1x (Cepat)</option>
                         <option value="2" selected>2x (Direkomendasikan)</option>
                         <option value="3">3x (Kualitas Tinggi)</option>
@@ -1311,24 +1313,24 @@ function renderPdfConfigPanel() {
                 </div>
             </div>
             <div>
-                <div class="flex justify-between text-xs font-semibold text-gray-600 dark:text-zinc-300 mb-1">
+                <div class="mp-label mp-label--row mb-1.5">
                     <span>Kualitas (untuk JPG/WEBP)</span>
                     <span id="pdf-to-image-quality-val">90%</span>
                 </div>
-                <input type="range" id="pdf-to-image-quality" min="30" max="100" value="90" oninput="document.getElementById('pdf-to-image-quality-val').innerText = this.value + '%'" class="w-full accent-red-600 h-2 bg-gray-200 dark:bg-zinc-700 rounded-lg">
+                <input type="range" id="pdf-to-image-quality" min="30" max="100" value="90" oninput="document.getElementById('pdf-to-image-quality-val').innerText = this.value + '%'" class="mp-range w-full">
             </div>
         `;
     } else if (state.activePdfTool === 'compress-pdf') {
         panel.innerHTML = `
             ${pdfFilenameFieldHTML('MorphPDF_Compressed')}
-            <div>
-                <label class="text-xs font-semibold text-gray-600 dark:text-zinc-300 block mb-1">Tingkat Kompresi</label>
-                <select id="pdf-compress-level" class="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium">
+            <div class="mp-field">
+                <label class="mp-label" for="pdf-compress-level">Tingkat Kompresi</label>
+                <select id="pdf-compress-level" class="mp-select">
                     <option value="low">Ringan (kualitas tinggi, ukuran turun sedikit)</option>
                     <option value="medium" selected>Sedang (seimbang)</option>
                     <option value="high">Kuat (ukuran turun banyak, kualitas turun)</option>
                 </select>
-                <p class="text-[11px] text-gray-500 mt-1">
+                <p class="mp-hint mt-1.5">
                     Setiap halaman dirender ulang lalu dipadatkan sebagai gambar JPEG di dalam PDF baru. Cocok untuk PDF hasil scan/berisi gambar besar. PDF berbasis teks murni mungkin tidak banyak mengecil dan teksnya tidak lagi bisa diseleksi setelah kompresi &mdash; unduh hanya jika hasil ukurannya memang lebih kecil.
                 </p>
             </div>
@@ -1336,7 +1338,7 @@ function renderPdfConfigPanel() {
     } else if (state.activePdfTool === 'merge-pdf') {
         panel.innerHTML = `
             ${pdfFilenameFieldHTML('MorphPDF_Merged')}
-            <p class="text-[11px] text-gray-500">File akan digabungkan sesuai urutan pada daftar di bawah. Gunakan "Tambah File" untuk menambah lebih banyak PDF.</p>
+            <p class="mp-hint">File akan digabungkan sesuai urutan pada daftar di bawah. Gunakan "Tambah File" untuk menambah lebih banyak PDF.</p>
         `;
     } else {
         panel.innerHTML = `${pdfFilenameFieldHTML('MorphPDF_Hasil')}`;
@@ -1363,36 +1365,34 @@ function renderPdfFilesPreview() {
 
     state.pdfFiles.forEach((file, index) => {
         const card = document.createElement('div');
-        card.className = 'bg-white dark:bg-zinc-800 rounded-2xl p-4 border border-gray-200 dark:border-zinc-700 shadow-sm flex items-center justify-between gap-2';
+        card.className = 'mp-panel mp-file-row';
 
         if (isImageMode) {
             const previewUrl = URL.createObjectURL(file);
             state._pdfPreviewUrls.push(previewUrl);   // revoked on next render / tool switch
             card.innerHTML = `
-                <div class="flex items-center space-x-3 overflow-hidden">
-                    <img src="${previewUrl}" class="w-12 h-12 object-cover rounded-lg border border-gray-200 dark:border-zinc-700 shrink-0" alt="">
-                    <div class="truncate">
-                        <span class="text-[10px] font-bold text-red-600 bg-red-50 dark:bg-red-950/40 px-1.5 py-0.5 rounded">Hal. ${index + 1}</span>
-                        <h4 class="text-xs font-bold text-gray-800 dark:text-zinc-100 truncate">${escapeHtml(file.name)}</h4>
-                        <p class="text-[10px] text-gray-500">${(file.size / 1024).toFixed(1)} KB</p>
+                <div class="mp-file-row__main">
+                    <img src="${previewUrl}" class="mp-file-row__thumb" alt="">
+                    <div class="min-w-0">
+                        <span class="mp-tag" style="margin-bottom:3px">Hal. ${index + 1}</span>
+                        <h4 class="mp-file-row__name">${escapeHtml(file.name)}</h4>
+                        <p class="mp-file-row__meta">${(file.size / 1024).toFixed(1)} KB</p>
                     </div>
                 </div>
-                <button onclick="removePdfFile(${index})" class="p-2 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 text-xs shrink-0" title="Hapus file ini">
+                <button onclick="removePdfFile(${index})" class="mp-icon-btn" title="Hapus file ini" aria-label="Hapus file ini">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             `;
         } else {
             card.innerHTML = `
-                <div class="flex items-center space-x-3 overflow-hidden">
-                    <div class="p-3 bg-red-100 text-red-600 rounded-xl shrink-0">
-                        <i class="fa-solid fa-file-pdf text-lg"></i>
-                    </div>
-                    <div class="truncate">
-                        <h4 class="text-xs font-bold text-gray-800 dark:text-zinc-100 truncate">${escapeHtml(file.name)}</h4>
-                        <p class="text-[10px] text-gray-500">${(file.size / 1024).toFixed(1)} KB</p>
+                <div class="mp-file-row__main">
+                    <div class="mp-file-row__tile"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="min-w-0">
+                        <h4 class="mp-file-row__name">${escapeHtml(file.name)}</h4>
+                        <p class="mp-file-row__meta">${(file.size / 1024).toFixed(1)} KB</p>
                     </div>
                 </div>
-                <button onclick="removePdfFile(${index})" class="p-2 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 text-xs shrink-0" title="Hapus file ini">
+                <button onclick="removePdfFile(${index})" class="mp-icon-btn" title="Hapus file ini" aria-label="Hapus file ini">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             `;
@@ -1402,15 +1402,15 @@ function renderPdfFilesPreview() {
 
     if (isImageMode && state.pdfFiles.length > 1) {
         const hint = document.createElement('div');
-        hint.className = 'sm:col-span-2 lg:col-span-3 text-xs text-gray-500 dark:text-zinc-400 bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl p-3';
-        hint.innerHTML = '<i class="fa-solid fa-circle-info text-red-500"></i> Halaman PDF dibuat sesuai urutan file di atas (Hal. 1, 2, 3, ...). Hapus lalu tambahkan ulang jika ingin mengubah urutan.';
+        hint.className = 'mp-note sm:col-span-2 lg:col-span-3';
+        hint.innerHTML = '<i class="fa-solid fa-circle-info"></i><span>Halaman PDF dibuat sesuai urutan file di atas (Hal. 1, 2, 3, ...). Hapus lalu tambahkan ulang jika ingin mengubah urutan.</span>';
         container.appendChild(hint);
     }
 
     if (state.activePdfTool === 'merge-pdf' && state.pdfFiles.length < 2) {
         const hint = document.createElement('div');
-        hint.className = 'sm:col-span-2 lg:col-span-3 text-xs text-amber-600 dark:text-amber-400 font-semibold bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl p-3';
-        hint.innerHTML = '<i class="fa-solid fa-circle-info"></i> Merge PDF membutuhkan minimal 2 file PDF. Klik "Tambah File" untuk menambahkan lebih banyak.';
+        hint.className = 'mp-note mp-note--warn sm:col-span-2 lg:col-span-3';
+        hint.innerHTML = '<i class="fa-solid fa-circle-info"></i><span>Merge PDF membutuhkan minimal 2 file PDF. Klik "Tambah File" untuk menambahkan lebih banyak.</span>';
         container.appendChild(hint);
     }
 }
@@ -1567,9 +1567,9 @@ function escapeHtml(str) {
 function showToast(msg) {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
-    toast.className = 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2 transition-all duration-300 pointer-events-auto border border-zinc-700';
+    toast.className = 'mp-toast transition-all duration-300';
     const icon = document.createElement('i');
-    icon.className = 'fa-solid fa-circle-check text-green-500 text-sm';
+    icon.className = 'fa-solid fa-circle-check';
     const text = document.createElement('span');
     text.textContent = msg;                    // textContent: no HTML injection via file names
     toast.appendChild(icon);
