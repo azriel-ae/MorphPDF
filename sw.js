@@ -14,7 +14,7 @@
    - Versioned cache names + old-cache cleanup on activate.
    ===================================================================== */
 
-const VERSION = 'v1.0.2';
+const VERSION = 'v2.0.0';
 const STATIC_CACHE = `morphpdf-static-${VERSION}`;
 const RUNTIME_CACHE = `morphpdf-runtime-${VERSION}`;
 
